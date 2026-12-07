@@ -7,10 +7,10 @@ namespace SunamoWf;
 public class LBHT<T> : LBH_WF
 {
     /// <summary>
-    /// Wraps the given ListBox.
+    /// Wraps the given ListBox; the selection mode changes only when one is passed.
     /// </summary>
-    public LBHT(ListBox listBox)
-        : base(listBox)
+    public LBHT(ListBox listBox, SelectionMode? selectionMode = null)
+        : base(listBox, selectionMode)
     {
     }
 
@@ -43,7 +43,7 @@ public class LBHT<T> : LBH_WF
 }
 
 /// <summary>
-/// Easier handling of a WinForms ListBox: multi-select, Enter runs the item, C copies it, Delete raises ItemRemoved.
+/// Easier handling of a WinForms ListBox: Enter runs the item, C copies it, Delete raises ItemRemoved.
 /// </summary>
 public class LBH_WF
 {
@@ -73,12 +73,15 @@ public class LBH_WF
     public bool removeOne = false;
 
     /// <summary>
-    /// Wraps the ListBox, enables extended multi-selection and hooks the KeyDown handler.
+    /// Wraps the ListBox and hooks the KeyDown handler; the selection mode changes only when one is passed.
     /// </summary>
-    public LBH_WF(ListBox listBox)
+    public LBH_WF(ListBox listBox, SelectionMode? selectionMode = null)
     {
         lb = listBox;
-        lb.SelectionMode = SelectionMode.MultiExtended;
+        if (selectionMode.HasValue)
+        {
+            lb.SelectionMode = selectionMode.Value;
+        }
         lb.KeyDown += OnKeyDown;
     }
 
